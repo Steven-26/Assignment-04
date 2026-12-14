@@ -1,6 +1,6 @@
 ﻿#region CompletedShipment
 
-public sealed class CompletedShipment : Shipment
+public sealed class CompletedShipment : Shipment, ITrackable
 {
     public CompletedShipment(string trackingCode)
         : base(trackingCode)
@@ -14,6 +14,10 @@ public sealed class CompletedShipment : Shipment
     public override void PrintShipment()
     {
         PrintShipmentDetails();
+    }
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} has been Completed.";
     }
 }
 

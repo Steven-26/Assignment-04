@@ -1,7 +1,7 @@
 ﻿
 #region StandardShipment
 
-public class StandardShipment : Shipment
+public class StandardShipment : Shipment, ITrackable
 {
     public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
 
@@ -17,6 +17,10 @@ public class StandardShipment : Shipment
     public override decimal EstimatedCost
     {
         get { return DeliveryFee + (Weight * 5); }
+    }
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} is Ready.";
     }
 }
 

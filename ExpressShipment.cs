@@ -1,7 +1,7 @@
 ﻿
 #region ExpressShipment
 
-public class ExpressShipment : Shipment
+public class ExpressShipment : Shipment, ITrackable
 {
     private decimal extraFee;
 
@@ -33,6 +33,12 @@ public class ExpressShipment : Shipment
         PrintShipmentDetails();
         Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
     }
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} is Out for Delivery.";
+    }
+
 }
+
 
 #endregion

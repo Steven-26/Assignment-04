@@ -1,7 +1,7 @@
 ﻿
 #region InternationalShipment
 
-public class InternationalShipment : Shipment
+public class InternationalShipment : Shipment, ITrackable
 {
     private string destinationCountry = "Unknown";
     private decimal customsFee;
@@ -50,6 +50,10 @@ public class InternationalShipment : Shipment
     public virtual void GenerateCustomsReport()
     {
         Console.WriteLine("Customs Report");
+    }
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} has been Delivered.";
     }
 }
 
