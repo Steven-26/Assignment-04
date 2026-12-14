@@ -1,7 +1,7 @@
 ﻿
 #region ExpressShipment
 
-public class ExpressShipment : Shipment, ITrackable
+public class ExpressShipment : Shipment, ITrackable, IInsurable
 {
     private decimal extraFee;
 
@@ -36,6 +36,10 @@ public class ExpressShipment : Shipment, ITrackable
     public string GetTrackingStatus()
     {
         return $"Shipment {TrackingCode} is Out for Delivery.";
+    }
+    public decimal CalculateInsurance()
+    {
+        return EstimatedCost * 0.08m;
     }
 
 }
