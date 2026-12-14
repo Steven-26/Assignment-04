@@ -45,10 +45,7 @@ public abstract class Shipment
 
     public DeliveryAddress Destination { get; set; }
 
-    public virtual decimal EstimatedCost
-    {
-        get { return DeliveryFee + (Weight * 5); }
-    }
+    public abstract decimal EstimatedCost { get; }
 
     #region Constructor Overloading
 
@@ -92,7 +89,7 @@ public abstract class Shipment
         if (newWeight > 0 && packingWeight >= 0)
             Weight = newWeight + packingWeight;
     }
-    public virtual void PrintShipment()
+    protected void PrintShipmentDetails()
     {
         Console.WriteLine($"Tracking Code: {TrackingCode}");
         Console.WriteLine($"Description: {Description}");
@@ -103,7 +100,8 @@ public abstract class Shipment
     }
 
     #endregion
-
+  
+    public abstract void PrintShipment();
 }
 
 #endregion

@@ -12,7 +12,11 @@ public class StandardShipment : Shipment
     public override void PrintShipment()
     {
         Console.WriteLine("Standard Shipment");
-        base.PrintShipment();
+        PrintShipmentDetails();
+    }
+    public override decimal EstimatedCost
+    {
+        get { return DeliveryFee + (Weight * 5); }
     }
 }
 

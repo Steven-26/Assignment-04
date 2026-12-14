@@ -30,7 +30,7 @@ public class ExpressShipment : Shipment
     public override void PrintShipment()
     {
         Console.WriteLine("Express Shipment");
-        base.PrintShipment();
+        PrintShipmentDetails();
         Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
     }
 }

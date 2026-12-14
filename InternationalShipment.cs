@@ -43,7 +43,7 @@ public class InternationalShipment : Shipment
     public override void PrintShipment()
     {
         Console.WriteLine("International Shipment");
-        base.PrintShipment();
+        PrintShipmentDetails();
         Console.WriteLine($"Destination Country: {DestinationCountry}");
         Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
     }
