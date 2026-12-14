@@ -1,10 +1,9 @@
-﻿namespace Assignment_04
-{
-    internal class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello, World!");
-        }
-    }
-}
+﻿
+#region Q1
+
+// a) Abstraction means hiding unnecessary details and showing only the important features.
+
+// b) It reduces complexity and makes the code easier to use and maintain.
+
+#endregion
+
