@@ -1,7 +1,7 @@
 ﻿
 #region Shipment
 
-public class Shipment
+public abstract class Shipment
 {
     private string trackingCode = "Unknown";
     private string description = "Unknown";
