@@ -86,3 +86,43 @@ Console.WriteLine("==========================================");
 Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 
 #endregion
+#region Assignment 05 - Part 1
+#region Q1 
+// a) Both variables refer to the same object
+// b) No because it only copies the reference
+// c) Object copying creates a new object but reference copying points to the same object
+#endregion
+#endregion
+#region Q2
+
+// a) Shallow copy creates a new object but shares its reference type members
+// b) Deep copy creates a new object with independent copies of its members
+// c) Both objects share the same referenced objects
+// d) Each object has its own referenced objects
+// e) Deep copy is safer when changing a copied delivery address
+
+#endregion
+#region Q3
+
+// a) A static field is shared by all objects but an instance field belongs to each object
+// b) A static method belongs to the class and cannot directly access instance members
+// c) A static constructor runs once before the class is first used
+// d) A static class cannot be instantiated and contains only static members
+
+#endregion
+#region Q4
+
+// a) An extension method adds functionality to an existing type without modifying it
+// b) The this keyword
+// c) It must be declared as a static method inside a static class
+// d) No it cannot access private members
+
+#endregion
+#region Q5
+
+// a) A partial class allows a class to be split into multiple files
+// b) To organize the code and make it easier to maintain
+// c) A partial method can be declared in one part and implemented in another
+// d) An optional partial method and its calls are removed by the compiler if it has no implementation
+
+#endregion
