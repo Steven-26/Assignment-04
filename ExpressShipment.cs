@@ -33,10 +33,7 @@ public class ExpressShipment : Shipment, ITrackable, IInsurable
         PrintShipmentDetails();
         Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
     }
-    public string GetTrackingStatus()
-    {
-        return $"Shipment {TrackingCode} is Out for Delivery.";
-    }
+    
     public decimal CalculateInsurance()
     {
         return EstimatedCost * 0.08m;

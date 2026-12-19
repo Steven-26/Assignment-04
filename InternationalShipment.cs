@@ -51,10 +51,7 @@ public class InternationalShipment : Shipment, ITrackable, IInsurable
     {
         Console.WriteLine("Customs Report");
     }
-    public string GetTrackingStatus()
-    {
-        return $"Shipment {TrackingCode} has been Delivered.";
-    }
+   
     public decimal CalculateInsurance()
     {
         return EstimatedCost * 0.12m;

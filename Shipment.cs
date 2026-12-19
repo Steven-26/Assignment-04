@@ -1,13 +1,22 @@
 ﻿
 #region Shipment
 
-public abstract class Shipment
+public abstract partial class Shipment
 {
     private string trackingCode = "Unknown";
     private string description = "Unknown";
     private decimal weight = 1;
     private decimal deliveryFee = 50;
-
+    public static int TotalShipmentsCreated;
+    static Shipment()
+    {
+        TotalShipmentsCreated = 0;
+        Console.WriteLine("Shipment System Initialized");
+    }
+    public static int GetTotalShipmentsCreated()
+    {
+        return TotalShipmentsCreated;
+    }
     public string TrackingCode
     {
         get { return trackingCode; }
@@ -51,6 +60,8 @@ public abstract class Shipment
 
     public Shipment(string trackingCode)
     {
+        TotalShipmentsCreated++;
+
         if (!string.IsNullOrWhiteSpace(trackingCode))
             this.trackingCode = trackingCode;
 
@@ -100,7 +111,41 @@ public abstract class Shipment
     }
 
     #endregion
-  
+    #region Object Copying
+
+    public Shipment CopyShipment()
+    {
+        TotalShipmentsCreated++;
+        return (Shipment)MemberwiseClone();
+    }
+
+    public Shipment ShallowCopy()
+    {
+        TotalShipmentsCreated++;
+        return (Shipment)MemberwiseClone();
+    }
+    public Shipment DeepCopy()
+    {
+        TotalShipmentsCreated++;
+        Shipment copy = (Shipment)MemberwiseClone();
+
+        copy.Destination = new DeliveryAddress(
+            Destination.City,
+            Destination.Street,
+            Destination.BuildingNumber
+        );
+
+        return copy;
+    }
+    #endregion
+    #region Partial Method
+
+    partial void OnTrackingStatusChanged(string newStatus)
+    {
+        Console.WriteLine($"Tracking status changed to: {newStatus}");
+    }
+
+    #endregion
     public abstract void PrintShipment();
 }
 

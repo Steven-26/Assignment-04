@@ -24,6 +24,9 @@ StandardShipment s1 = new StandardShipment("SH001", "Laptop", 5, 70, address);
 ExpressShipment s2 = new ExpressShipment("SH002", "Mobile", 4, 50, address, 30);
 
 InternationalShipment s3 = new InternationalShipment("SH003", "Computer", 10, 100, address, "Germany", 110);
+s1.UpdateTrackingStatus("In Transit");
+s2.UpdateTrackingStatus("Out For Delivery");
+s3.UpdateTrackingStatus("Delivered");
 DeliveryCenter center = new DeliveryCenter();
 
 center.AddShipment(s1);
@@ -124,5 +127,95 @@ Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 // b) To organize the code and make it easier to maintain
 // c) A partial method can be declared in one part and implemented in another
 // d) An optional partial method and its calls are removed by the compiler if it has no implementation
+
+#endregion
+#region Assignment 05 - Part 2
+
+DeliveryUtilities.PrintSystemTitle();
+
+Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Object Copying");
+DeliveryUtilities.PrintSeparator();
+
+Shipment shipment1 = s1;
+Shipment shipment2 = shipment1;
+
+Console.WriteLine($"Original Shipment : {shipment1.TrackingCode}");
+Console.WriteLine($"Assigned Shipment : {shipment2.TrackingCode}");
+Console.WriteLine($"Same Object : {ReferenceEquals(shipment1, shipment2)}");
+
+Shipment copiedShipment = shipment1.CopyShipment();
+
+Console.WriteLine($"Same Object After Copy : {ReferenceEquals(shipment1, copiedShipment)}");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Shallow Copy");
+DeliveryUtilities.PrintSeparator();
+
+Shipment shallow = shipment1.ShallowCopy();
+
+Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"Copied Shipment Address : {shallow.Destination.City}");
+
+shallow.Destination.City = "Giza";
+
+Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"Copied Shipment Address : {shallow.Destination.City}");
+Console.WriteLine($"Same Shipment Object : {ReferenceEquals(shipment1, shallow)}");
+Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallow.Destination)}");
+
+shipment1.Destination.City = "Cairo";
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Deep Copy");
+DeliveryUtilities.PrintSeparator();
+
+Shipment deep = shipment1.DeepCopy();
+
+Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"Copied Shipment Address : {deep.Destination.City}");
+
+deep.Destination.City = "Giza";
+
+Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"Copied Shipment Address : {deep.Destination.City}");
+Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deep.Destination)}");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Extension Methods");
+DeliveryUtilities.PrintSeparator();
+
+Console.WriteLine(s1.GetSummary());
+Console.WriteLine(s2.GetSummary());
+Console.WriteLine(s3.GetSummary());
+
+Console.WriteLine($"SH001 Is Delivered : {s1.IsDelivered()}");
+Console.WriteLine($"SH003 Is Delivered : {s3.IsDelivered()}");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Tracking Status");
+DeliveryUtilities.PrintSeparator();
+
+s1.UpdateTrackingStatus("Out For Delivery");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Static Utilities");
+DeliveryUtilities.PrintSeparator();
+
+DeliveryUtilities.PrintSystemTitle();
+
+Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Partial Method");
+DeliveryUtilities.PrintSeparator();
+
+s1.UpdateTrackingStatus("Delivered");
+
+DeliveryUtilities.PrintSeparator();
+Console.WriteLine("Assignment Completed");
+DeliveryUtilities.PrintSeparator();
 
 #endregion

@@ -18,10 +18,7 @@ public class StandardShipment : Shipment, ITrackable, IInsurable
     {
         get { return DeliveryFee + (Weight * 5); }
     }
-    public string GetTrackingStatus()
-    {
-        return $"Shipment {TrackingCode} is Ready.";
-    }
+    
     public decimal CalculateInsurance()
     {
         return EstimatedCost * 0.05m;
